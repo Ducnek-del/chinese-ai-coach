@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b83b35">
+<title>Chinese AI Coach – Học tiếng Trung mỗi ngày</title>
+<style>
+:root{--red:#b83b35;--red2:#8f2926;--cream:#fffaf3;--ink:#292522;--muted:#776f68;--line:#eee4d9;--green:#27845c;--gold:#d49a36;--card:#fff;--soft:#f8eee6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--red);color:#fff;font-weight:650}button:hover{filter:brightness(.96)}button.secondary{background:#f3e8df;color:var(--ink)}button.ghost{background:transparent;color:var(--red);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+header{background:linear-gradient(120deg,#a92f2b,#cf5b48);color:white;padding:22px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.4px}.brand small{display:block;font-size:12px;font-weight:500;opacity:.85;letter-spacing:0}
+.headerstats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:#ffffff24;border:1px solid #ffffff35;border-radius:30px;padding:7px 11px;font-size:13px}
+nav{position:sticky;top:0;z-index:4;background:#fffdf9;border-bottom:1px solid var(--line);display:flex;gap:5px;padding:8px max(12px,calc((100% - 1120px)/2));overflow:auto}
+nav button{white-space:nowrap;background:transparent;color:var(--muted);padding:9px 12px;font-size:13px}nav button.active{background:var(--soft);color:var(--red)}
+main{max-width:1120px;margin:22px auto;padding:0 16px 55px}.view{display:none}.view.active{display:block}
+h1{font-size:28px;line-height:1.2;margin:5px 0 8px;letter-spacing:-.7px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #5c35200a;margin-bottom:14px}
+.hero{background:linear-gradient(130deg,#fff0e6,#fffaf3 65%);border:1px solid #f0d7c7;border-radius:22px;padding:23px;position:relative;overflow:hidden}
+.hero:after{content:"中";position:absolute;right:25px;top:10px;font-size:120px;color:#b83b3512;font-weight:900;pointer-events:none}
+.eyebrow{font-size:12px;color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.big{font-size:32px;font-weight:850;line-height:1.2}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row.wrap{flex-wrap:wrap}.progress{height:9px;border-radius:20px;background:#f1e9e2;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,#b83b35,#e28c60);border-radius:20px}
+.stat{font-size:25px;font-weight:850}.statlabel{font-size:12px;color:var(--muted)}
+.scene{min-height:180px;border-radius:16px;background:linear-gradient(135deg,#fff0d9,#f7d7c4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:12px 0;padding:18px}
+.scene .emoji{font-size:68px;filter:drop-shadow(0 5px 5px #7b3c2520)}.scene .scene-label{position:absolute;bottom:12px;background:#fffdf0dd;border-radius:30px;padding:5px 12px;font-size:12px}
+.word{font-size:34px;font-weight:850;text-align:center}.pinyin{text-align:center;color:var(--red);font-weight:700;font-size:17px}.meaning{text-align:center;color:var(--muted)}
+.dialogue{background:#fbf6f0;padding:12px 14px;border-radius:13px;margin:8px 0}.dialogue b{color:var(--red)}
+.options{display:grid;gap:8px;margin:12px 0}.option{padding:12px;border:1px solid var(--line);background:#fff;border-radius:12px;text-align:left;color:var(--ink)}.option.selected{border:2px solid var(--red);background:#fff5f1}.feedback{padding:11px;border-radius:12px;margin-top:10px;background:#edf7f0;color:#216343}.feedback.bad{background:#fff0ed;color:#9c342b}
+.lesson-step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.lesson-step:last-child{border:0}.num{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--red);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+input,select{border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);max-width:100%}
+.wordrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.wordrow:last-child{border:0}
+.tag{display:inline-block;border-radius:30px;background:#f5eee7;padding:4px 9px;font-size:11px;color:#785b4a}
+.empty{text-align:center;padding:28px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr)}main{margin-top:15px}.hero{padding:19px}.big{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">中 Chinese AI Coach <small>Học một chút mỗi ngày · Tiến bộ thật lâu dài</small></div>
+ <div class="headerstats"><span class="pill">🔥 <b id="streakTop">0</b> ngày</span><span class="pill">⭐ <b id="xpTop">0</b> XP</span><span class="pill">🎯 20 phút/ngày</span></div>
+</header>
+<nav id="nav">
+ <button class="active" data-view="home">⌂ Trang chủ</button><button data-view="learn">📖 Học hôm nay</button><button data-view="course">🎓 Giáo trình</button><button data-view="review">🔁 Ôn tập</button><button data-view="words">🧠 Từ vựng</button><button data-view="tutor">🤖 Gia sư AI</button><button data-view="progress">📊 Tiến độ</button><button data-view="settings">⚙ Cài đặt</button>
+</nav>
+<main>
+<section id="home" class="view active">
+ <div class="grid">
+  <div>
+   <div class="hero">
+    <div class="eyebrow" id="todayLabel">KẾ HOẠCH HÔM NAY</div>
+    <h1>你好! Bắt đầu học nhé.</h1>
+    <p class="sub">20 phút hôm nay sẽ tạo nên khác biệt sau 12 tháng.</p>
+    <div class="row wrap"><div><div class="big" id="homeProgress">0/5</div><div class="tiny">hoạt động hoàn thành</div></div><button onclick="show('learn')">Bắt đầu bài học →</button></div>
+    <div class="progress" style="margin-top:16px"><span id="homeBar" style="width:0%"></span></div>
+   </div>
+   <div class="card" style="margin-top:15px">
+    <div class="row"><h2>Hôm nay học gì?</h2><span class="tag">Bài 01 · HSK sơ cấp</span></div>
+    <div class="row" style="align-items:flex-start"><div><h3>Chào hỏi và giới thiệu bản thân</h3><p class="muted">Học 你好, 我, 你 và mẫu câu “Tôi là…”.</p><div class="tiny">Ôn cũ · Từ mới · Tình huống · Nghe nói · Kiểm tra</div></div><div style="font-size:45px">👋</div></div>
+   </div>
+  </div>
+  <div>
+   <div class="card"><h2>Thói quen của bạn</h2><div class="grid3"><div><div class="stat" id="streak">0 🔥</div><div class="statlabel">Chuỗi ngày</div></div><div><div class="stat" id="xp">0</div><div class="statlabel">Tổng XP</div></div><div><div class="stat" id="learned">0</div><div class="statlabel">Từ đã học</div></div></div></div>
+   <div class="card"><h2>Đến hạn ôn tập</h2><div class="big" id="dueCount">0</div><p class="muted">Từ và kiến thức cần ôn hôm nay.</p><button class="secondary" onclick="show('review')">Ôn ngay</button></div>
+   <div class="card"><h2>Mục tiêu 12 tháng</h2><div class="row"><span class="muted">Lộ trình nền tảng</span><b id="monthLabel">Tháng 1/12</b></div><div class="progress" style="margin:10px 0"><span id="yearBar" style="width:0%"></span></div><p class="tiny">Tiến độ được tính theo các bài học đã hoàn thành, không chỉ theo ngày mở ứng dụng.</p></div>
+  </div>
+ </div>
+</section>
+<section id="learn" class="view">
+ <div class="row wrap"><div><div class="eyebrow">BÀI HỌC HÔM NAY · 20 PHÚT</div><h1>Chào hỏi cơ bản</h1><p class="sub">Bài 01 · Chủ đề: Làm quen</p></div><span class="tag">HSK nền tảng</span></div>
+ <div class="grid">
+  <div>
+   <div class="card">
+    <div class="row"><h2>1. Làm quen với từ mới</h2><span class="tag">6 phút</span></div>
+    <div class="scene"><div class="emoji">👋 🧑‍🤝‍🧑</div><div class="scene-label">Hai người gặp nhau và chào hỏi</div></div>
+    <div class="word">你好</div><div class="pinyin">Nǐ hǎo</div><div class="meaning">Xin chào</div>
+    <div class="row wrap" style="justify-content:center;margin:13px"><button onclick="speak('你好')">🔊 Nghe phát âm</button><button class="secondary" onclick="speak('Nǐ hǎo')">Nghe pinyin</button></div>
+    <p class="muted">你好 là lời chào phổ biến khi gặp một người. 你 nghĩa là “bạn”, 好 nghĩa là “tốt/khỏe”.</p>
+    <div class="dialogue"><b>A:</b> 你好！(Nǐ hǎo!) – Xin chào!<br><b>B:</b> 你好！(Nǐ hǎo!) – Xin chào!</div>
+    <button class="ghost" onclick="markLearned('你好','Nǐ hǎo','Xin chào')">＋ Lưu vào từ đã học</button>
+   </div>
+   <div class="card">
+    <div class="row"><h2>2. Thêm từ quan trọng</h2><span class="tag">4 phút</span></div>
+    <div class="wordrow"><div><b>我</b> <span class="pinyin">Wǒ</span><div class="tiny">Tôi, mình</div></div><button class="secondary" onclick="speak('我')">🔊</button></div>
+    <div class="wordrow"><div><b>你</b> <span class="pinyin">Nǐ</span><div class="tiny">Bạn</div></div><button class="secondary" onclick="speak('你')">🔊</button></div>
+    <div class="wordrow"><div><b>是</b> <span class="pinyin">Shì</span><div class="tiny">Là</div></div><button class="secondary" onclick="speak('是')">🔊</button></div>
+    <div class="wordrow"><div><b>学生</b> <span class="pinyin">Xuésheng</span><div class="tiny">Học sinh, sinh viên</div></div><button class="secondary" onclick="speak('学生')">🔊</button></div>
+    <button class="ghost" onclick="[['我','Wǒ','Tôi'],['你','Nǐ','Bạn'],['是','Shì','Là'],['学生','Xuésheng','Sinh viên']].forEach(x=>markLearned(...x))">＋ Lưu tất cả từ</button>
+   </div>
+   <div class="card">
+    <div class="row"><h2>3. Ngữ pháp trong tình huống</h2><span class="tag">4 phút</span></div>
+    <h3>Mẫu câu: 我是学生。</h3><div class="pinyin" style="text-align:left">Wǒ shì xuésheng.</div><p>Tôi là sinh viên.</p>
+    <p class="muted">Cấu trúc cơ bản: Chủ ngữ + 是 + Danh từ. Ví dụ: 我是学生 (Tôi là sinh viên).</p>
+    <div class="scene"><div class="emoji">🎓 🙋</div><div class="scene-label">Bạn giới thiệu mình với một người bạn mới</div></div>
+    <button onclick="speak('我是学生。')">🔊 Nghe câu mẫu</button>
+   </div>
+  </div>
+  <div>
+   <div class="card"><h2>4. Luyện nghe và nói</h2><p class="muted">Nghe câu, sau đó đọc to theo. Trình duyệt có thể yêu cầu quyền micro.</p><div class="dialogue"><b>你好，我是学生。</b><br>Nǐ hǎo, wǒ shì xuésheng.<br>Xin chào, tôi là sinh viên.</div><button onclick="speak('你好，我是学生。')">▶ Nghe câu</button> <button class="secondary" onclick="startSpeech()">🎙 Thử nói</button><p id="speechResult" class="tiny">Kết quả nhận dạng giọng nói sẽ hiển thị tại đây nếu trình duyệt hỗ trợ.</p></div>
+   <div class="card"><h2>5. Kiểm tra nhanh</h2><p><b>“我是学生” có nghĩa là gì?</b></p><div class="options" id="quizOptions">
+    <button class="option" onclick="answerQuiz(this,false)">Bạn là giáo viên</button><button class="option" onclick="answerQuiz(this,true)">Tôi là sinh viên</button><button class="option" onclick="answerQuiz(this,false)">Xin chào bạn</button>
+   </div><div id="quizFeedback"></div><button style="margin-top:12px" onclick="completeLesson()">Hoàn thành bài học</button><p class="tiny">Hoàn thành bài học sẽ lưu tiến độ và cộng XP một lần mỗi ngày.</p></div>
+  </div>
+ </div>
+</section>
+<section id="review" class="view">
+ <div class="eyebrow">SPACED REPETITION · ACTIVE RECALL</div><h1>Ôn tập thông minh</h1><p class="sub">Cố gắng nhớ trước khi xem đáp án. Tự đánh giá thật để lịch ôn có ích.</p>
+ <div class="card" id="reviewCard"></div>
+</section>
+<section id="words" class="view">
+ <div class="row wrap"><div><h1>Sổ từ vựng</h1><p class="sub">Những từ bạn đã lưu sẽ được đưa vào lịch ôn.</p></div><input id="wordSearch" placeholder="Tìm từ..." oninput="renderWords()"></div>
+ <div class="card" id="wordList"></div>
+</section>
+<section id="tutor" class="view">
+ <div class="eyebrow">GIA SƯ HỌC TẬP</div><h1>Hỏi gia sư tiếng Trung</h1><p class="sub">Chế độ hiện tại chạy bằng bộ kiến thức mẫu offline. Kết nối API AI để có hội thoại tạo sinh và cá nhân hóa sâu hơn.</p>
+ <div class="card">
+  <div id="chat" style="min-height:180px;max-height:360px;overflow:auto">
+   <div class="dialogue"><b>Gia sư:</b> 你好！Mình có thể giúp bạn học bài hôm nay. Bạn có thể hỏi về 你好, 我, 你, 是 hoặc mẫu câu 我是学生。</div>
+  </div>
+  <div class="row wrap"><input id="askInput" style="flex:1;min-width:180px" placeholder="Ví dụ: 是 dùng như thế nào?" onkeydown="if(event.key==='Enter')askTutor()"><button onclick="askTutor()">Gửi câu hỏi</button></div>
+ </div>
+ <div class="card"><h2>Gợi ý hỏi nhanh</h2><div class="row wrap"><button class="secondary" onclick="quickAsk('Giải thích từ 你好')">Giải thích 你好</button><button class="secondary" onclick="quickAsk('Giải thích 是')">Giải thích 是</button><button class="secondary" onclick="quickAsk('Cho tôi ví dụ giới thiệu bản thân')">Giới thiệu bản thân</button></div></div>
+</section>
+<section id="progress" class="view">
+ <h1>Tiến độ học tập</h1><p class="sub">Theo dõi sự đều đặn và những gì bạn đã ghi nhớ.</p>
+ <div class="grid3"><div class="card"><div class="stat" id="pXP">0</div><div class="statlabel">Tổng XP</div></div><div class="card"><div class="stat" id="pWords">0</div><div class="statlabel">Từ đã lưu</div></div><div class="card"><div class="stat" id="pLessons">0</div><div class="statlabel">Bài hoàn thành</div></div></div>
+ <div class="card"><h2>Hoạt động gần đây</h2><div id="activity"></div></div>
+ <div class="card"><h2>Đánh giá mục tiêu</h2><p>Ưu tiên trong 12 tháng: xây nền phát âm và pinyin, hình thành vốn từ, giao tiếp tình huống, sau đó tăng dần năng lực đọc hiểu và luyện đề theo chuẩn HSK.</p><p class="tiny">Điểm XP và số từ đã lưu không đồng nghĩa với trình độ HSK. Cần làm bài đánh giá chuẩn hóa định kỳ.</p></div>
+</section>
+
+<section id="course" class="view">
+ <div class="eyebrow">GIÁO TRÌNH CÓ HỆ THỐNG</div>
+ <h1>Lộ trình tiếng Trung từ số 0</h1>
+ <p class="sub">Chọn bài để học. Mỗi bài gồm từ vựng, mẫu câu, ngữ pháp, hội thoại và câu hỏi kiểm tra.</p>
+ <div class="card">
+  <div class="row wrap"><div><h2>HSK 1 · Nền tảng</h2><p class="muted">12 bài học khởi đầu · phát âm, giới thiệu, số đếm, thời gian, gia đình và sinh hoạt</p></div><span class="tag">Cấp độ bắt đầu</span></div>
+  <div class="progress"><span id="courseProgress" style="width:0%"></span></div><p class="tiny" id="courseProgressText">0/12 bài đã hoàn thành</p>
+ </div>
+ <div class="grid">
+  <div class="card"><h2>Danh sách bài học</h2><div id="lessonList"></div></div>
+  <div class="card" id="lessonDetail"><div class="empty"><div style="font-size:42px">📚</div><h2>Chọn một bài học</h2><p>Học lần lượt từ bài 1 để xây nền tảng vững chắc.</p></div></div>
+ </div>
+ <div class="card"><h2>Các cấp độ tiếp theo</h2><div class="grid3">
+  <div><span class="tag">HSK 1</span><h3>Nền tảng</h3><p class="tiny">Chào hỏi, thông tin cá nhân, số đếm, thời gian, nhu cầu cơ bản.</p></div>
+  <div><span class="tag">HSK 2</span><h3>Sinh hoạt</h3><p class="tiny">Mua sắm, ăn uống, đi lại, lịch trình và mô tả đơn giản.</p></div>
+  <div><span class="tag">HSK 3</span><h3>Giao tiếp mở rộng</h3><p class="tiny">Kể trải nghiệm, kế hoạch, sở thích và tình huống thường ngày.</p></div>
+  <div><span class="tag">HSK 4</span><h3>Diễn đạt ý kiến</h3><p class="tiny">Giải thích, so sánh, thảo luận và đọc văn bản dài hơn.</p></div>
+  <div><span class="tag">HSK 5</span><h3>Độc lập</h3><p class="tiny">Tin tức, học tập, công việc và diễn đạt có lập luận.</p></div>
+  <div><span class="tag">HSK 6</span><h3>Nâng cao</h3><p class="tiny">Nghe đọc chuyên sâu, sắc thái ngôn ngữ và giao tiếp linh hoạt.</p></div>
+ </div><p class="tiny">Lưu ý: 12 bài bên trên là phần giáo trình khởi đầu được tích hợp trong phiên bản này, chưa phải bộ đề cương hoặc ngân hàng bài học đầy đủ cho toàn bộ HSK 1–6.</p></div>
+</section>
+
+<section id="settings" class="view">
+ <h1>Cài đặt học tập</h1><p class="sub">Dữ liệu được lưu trên trình duyệt của thiết bị này.</p>
+ <div class="card"><h2>Mục tiêu và nhắc nhở</h2><div class="row wrap"><label>Giờ nhắc <input type="time" id="reminderTime" value="20:00"></label><label>Thời lượng <select id="dailyGoal"><option>10</option><option selected>20</option><option>30</option><option>45</option></select> phút</label><button onclick="saveSettings()">Lưu cài đặt</button></div><p class="tiny">Lưu ý: trang web tĩnh không thể tự gửi thông báo khi đã đóng trình duyệt. Có thể đặt nhắc lịch trên điện thoại hoặc cài phiên bản PWA có thông báo khi triển khai máy chủ.</p></div>
+ <div class="card"><h2>Sao lưu dữ liệu</h2><p class="muted">Tải xuống bản sao từ vựng, XP và tiến độ để tránh mất dữ liệu.</p><button onclick="exportData()">Tải bản sao lưu JSON</button> <button class="secondary" onclick="document.getElementById('importFile').click()">Khôi phục bản sao</button><input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)"></div>
+ <div class="card"><h2>Đặt lại dữ liệu</h2><p class="tiny">Chỉ dùng nếu bạn muốn xóa tiến độ trên trình duyệt này.</p><button class="ghost" onclick="resetData()">Xóa dữ liệu học tập</button></div>
+</section>
+</main>
+<footer>Chinese AI Coach · Phiên bản nâng cấp 1.1 · Giáo trình khởi đầu 12 bài · Học đều, nhớ lâu, dùng được thật.</footer>
+<script>
+const KEY='chinese_ai_coach_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{xp:0,streak:0,lastStudy:null,words:[],completed:[],activity:[],settings:{time:'20:00',goal:20}};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='course')renderCourse();if(id==='review')renderReview();if(id==='words')renderWords();if(id==='progress')renderProgress();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+function dueWords(){return state.words.filter(w=>w.due<=today())}
+function markStudy(){let t=today();if(state.lastStudy!==t){let y=new Date();y.setDate(y.getDate()-1);let ys=y.toISOString().slice(0,10);state.streak=state.lastStudy===ys?state.streak+1:1;state.lastStudy=t;}}
+function markLearned(hanzi,pinyin,meaning){let old=state.words.find(w=>w.hanzi===hanzi);if(!old){state.words.push({hanzi,pinyin,meaning,due:today(),interval:1,reps:0,created:today()});state.xp+=3;state.activity.unshift({date:today(),text:'Đã lưu từ '+hanzi});save()}else alert('Từ này đã có trong sổ từ vựng.')}
+function completeLesson(){if(!state.completed.includes(today())){state.completed.push(today());state.xp+=20;markStudy();state.activity.unshift({date:today(),text:'Hoàn thành bài học Chào hỏi cơ bản'});save();alert('Chúc mừng! Bạn nhận được 20 XP.')}else alert('Bạn đã hoàn thành bài học hôm nay rồi!');}
+function answerQuiz(btn,ok){document.querySelectorAll('#quizOptions button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');let f=document.getElementById('quizFeedback');f.className='feedback'+(ok?'':' bad');f.textContent=ok?'Chính xác! “我” là tôi, “是” là là, “学生” là sinh viên.':'Chưa đúng. Hãy xem lại mẫu câu 我是学生 rồi thử ghi nhớ nhé.';if(ok&&!state.activity.some(a=>a.date===today()&&a.text==='Trả lời đúng câu kiểm tra')){state.xp+=2;state.activity.unshift({date:today(),text:'Trả lời đúng câu kiểm tra'});save()}}
+function speak(text){if(!('speechSynthesis'in window)){alert('Trình duyệt này chưa hỗ trợ đọc văn bản.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.82;speechSynthesis.speak(u)}
+function startSpeech(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('speechResult').textContent='Trình duyệt hiện tại chưa hỗ trợ nhận dạng giọng nói. Hãy thử Chrome và cấp quyền micro.';return}let r=new SR();r.lang='zh-CN';r.onresult=e=>document.getElementById('speechResult').textContent='Bạn nói: '+e.results[0][0].transcript+' · Đây là nhận dạng lời nói, chưa phải chấm điểm phát âm chuyên sâu.';r.onerror=e=>document.getElementById('speechResult').textContent='Không nhận được giọng nói: '+e.error;r.start()}
+let reviewIndex=0;
+function renderReview(){let due=dueWords(),el=document.getElementById('reviewCard');if(!due.length){el.innerHTML='<div class="empty"><div style="font-size:42px">🌱</div><h2>Chưa có từ đến hạn ôn</h2><p>Hãy lưu từ mới trong bài học. Những từ đó sẽ xuất hiện ở đây theo lịch ôn.</p><button onclick="show(\'learn\')">Học từ mới</button></div>';return}reviewIndex=Math.min(reviewIndex,due.length-1);let w=due[reviewIndex];el.innerHTML=`<div class="row"><span class="tag">Từ ${reviewIndex+1}/${due.length}</span><span class="tiny">Đến hạn hôm nay</span></div><div class="word" style="margin:28px 0 8px">${w.hanzi}</div><div class="pinyin" id="revPinyin" style="display:none">${w.pinyin}</div><div class="meaning" id="revMeaning" style="display:none">${w.meaning}</div><div class="row wrap" style="justify-content:center;margin:20px"><button class="secondary" onclick="speak('${w.hanzi}')">🔊 Nghe</button><button onclick="document.getElementById('revPinyin').style.display='block';document.getElementById('revMeaning').style.display='block'">Hiện đáp án</button></div><p class="muted" style="text-align:center">Bạn nhớ từ này ở mức nào?</p><div class="row wrap" style="justify-content:center"><button class="ghost" onclick="gradeReview('${w.hanzi}',0)">Quên</button><button class="secondary" onclick="gradeReview('${w.hanzi}',1)">Khó nhớ</button><button onclick="gradeReview('${w.hanzi}',2)">Nhớ tốt</button></div>`}
+function gradeReview(hanzi,grade){let w=state.words.find(x=>x.hanzi===hanzi);if(!w)return;let days=grade===0?1:grade===1?Math.max(1,w.interval):Math.max(2,Math.round(w.interval*2.2));w.interval=days;w.due=new Date(Date.now()+days*86400000).toISOString().slice(0,10);w.reps++;if(grade===2)state.xp+=3;else if(grade===1)state.xp+=1;state.activity.unshift({date:today(),text:'Ôn '+hanzi+': '+(grade===0?'quên':grade===1?'khó nhớ':'nhớ tốt')});save();renderReview()}
+function renderWords(){let q=(document.getElementById('wordSearch')?.value||'').toLowerCase(),list=state.words.filter(w=>(w.hanzi+w.pinyin+w.meaning).toLowerCase().includes(q)),el=document.getElementById('wordList');el.innerHTML=list.length?list.map(w=>`<div class="wordrow"><div><b style="font-size:20px">${w.hanzi}</b> <span class="pinyin">${w.pinyin}</span><div class="tiny">${w.meaning} · Ôn tiếp: ${w.due}</div></div><button class="secondary" onclick="speak('${w.hanzi}')">🔊</button></div>`).join(''):'<div class="empty">Chưa có từ nào. Hãy bắt đầu lưu từ trong bài học nhé.</div>'}
+function askTutor(){let input=document.getElementById('askInput'),q=input.value.trim();if(!q)return;input.value='';let chat=document.getElementById('chat');chat.innerHTML+=`<div class="dialogue"><b>Bạn:</b> ${escapeHTML(q)}</div><div class="dialogue"><b>Gia sư:</b> ${tutorAnswer(q)}</div>`;chat.scrollTop=chat.scrollHeight}
+function quickAsk(q){document.getElementById('askInput').value=q;askTutor()}
+function tutorAnswer(q){let s=q.toLowerCase();if(s.includes('你好'))return '你好 (Nǐ hǎo) nghĩa là “Xin chào”. Đây là lời chào cơ bản. Bạn có thể đáp lại bằng 你好！';if(s.includes('是'))return '是 (shì) thường mang nghĩa “là”, dùng trong câu khẳng định danh tính hoặc nghề nghiệp: 我是学生 (Wǒ shì xuésheng) – Tôi là sinh viên.';if(s.includes('giới thiệu')||s.includes('bản thân'))return 'Bạn có thể nói: 你好，我叫 Đức。我是学生。 Xin chào, tôi tên Đức. Tôi là sinh viên. “叫” dùng để nói tên gọi.';if(s.includes('pinyin')||s.includes('thanh điệu'))return 'Pinyin là hệ thống ghi âm tiếng Trung bằng chữ cái Latin. Tiếng Phổ thông có 4 thanh chính và thanh nhẹ. Hãy luyện nghe và bắt chước từng âm, không chỉ đọc theo chữ Latin.';return 'Trong bản thử nghiệm offline, mình mới có thể giải thích các nội dung nền tảng đã tích hợp. Bạn hãy thử hỏi về 你好, 是, 我 hoặc mẫu câu 我是学生. Khi kết nối mô hình AI và API, gia sư sẽ có thể trả lời mở rộng và cá nhân hóa.'}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderProgress(){document.getElementById('pXP').textContent=state.xp;document.getElementById('pWords').textContent=state.words.length;document.getElementById('pLessons').textContent=state.completed.length;document.getElementById('activity').innerHTML=state.activity.length?state.activity.slice(0,20).map(a=>`<div class="wordrow"><span>${escapeHTML(a.text)}</span><span class="tiny">${a.date}</span></div>`).join(''):'<div class="empty">Chưa có hoạt động nào.</div>'}
+
+const courseLessons = [
+{title:"Chào hỏi và làm quen",goal:"Biết chào hỏi, đáp lời và giới thiệu tên.",words:[["你好","nǐ hǎo","xin chào"],["再见","zàijiàn","tạm biệt"],["我","wǒ","tôi"],["你","nǐ","bạn"],["叫","jiào","tên là / gọi là"]],grammar:"Câu giới thiệu tên: 我叫 + tên. Ví dụ: 我叫安娜。Wǒ jiào Ānnà. – Tôi tên Anna.",dialogue:[["A","你好！你叫什么名字？","Nǐ hǎo! Nǐ jiào shénme míngzi?","Xin chào! Bạn tên là gì?"],["B","我叫大卫。","Wǒ jiào Dàwèi.","Tôi tên David."],["A","再见！","Zàijiàn!","Tạm biệt!"]],quiz:["“我” có nghĩa là gì?","Tôi","Bạn","Anh ấy",0]},
+{title:"Đại từ và quốc tịch",goal:"Nói về bản thân và người khác.",words:[["他","tā","anh ấy"],["她","tā","cô ấy"],["我们","wǒmen","chúng tôi / chúng ta"],["中国","Zhōngguó","Trung Quốc"],["越南","Yuènán","Việt Nam"]],grammar:"Đại từ 他 và 她 đều đọc là tā nhưng viết khác nhau. 我是越南人。Wǒ shì Yuènán rén. – Tôi là người Việt Nam.",dialogue:[["A","你是哪国人？","Nǐ shì nǎ guó rén?","Bạn là người nước nào?"],["B","我是越南人。","Wǒ shì Yuènán rén.","Tôi là người Việt Nam."]],quiz:["“她” thường chỉ ai?","Cô ấy","Anh ấy","Chúng tôi",0]},
+{title:"Số đếm 1–10",goal:"Đọc và nhận diện các số cơ bản.",words:[["一","yī","một"],["二","èr","hai"],["三","sān","ba"],["四","sì","bốn"],["五","wǔ","năm"],["六","liù","sáu"],["七","qī","bảy"],["八","bā","tám"],["九","jiǔ","chín"],["十","shí","mười"]],grammar:"Ghép số: 十一 (shíyī) = 11; 十二 (shí’èr) = 12. Số 2 có cách dùng 两 (liǎng) trước lượng từ, ví dụ 两个人.",dialogue:[["A","你几岁？","Nǐ jǐ suì?","Bạn bao nhiêu tuổi?"],["B","我十八岁。","Wǒ shíbā suì.","Tôi 18 tuổi."]],quiz:["Số “八” là số mấy?","Tám","Bảy","Chín",0]},
+{title:"Gia đình",goal:"Gọi tên thành viên gia đình.",words:[["家","jiā","nhà / gia đình"],["爸爸","bàba","bố"],["妈妈","māma","mẹ"],["哥哥","gēge","anh trai"],["姐姐","jiějie","chị gái"]],grammar:"Đặt 的 sau đại từ để chỉ sở hữu: 我的家 (wǒ de jiā) – gia đình của tôi. Với quan hệ thân thuộc, 的 thường có thể lược bỏ: 我妈妈.",dialogue:[["A","你家有几口人？","Nǐ jiā yǒu jǐ kǒu rén?","Nhà bạn có mấy người?"],["B","我家有四口人。","Wǒ jiā yǒu sì kǒu rén.","Nhà tôi có bốn người."]],quiz:["“妈妈” nghĩa là gì?","Mẹ","Bố","Chị gái",0]},
+{title:"Đồ vật và lớp học",goal:"Gọi tên một số đồ vật quen thuộc.",words:[["书","shū","sách"],["桌子","zhuōzi","cái bàn"],["椅子","yǐzi","cái ghế"],["学校","xuéxiào","trường học"],["老师","lǎoshī","giáo viên"]],grammar:"Đây là…: 这是 + danh từ. 这是我的书。Zhè shì wǒ de shū. – Đây là sách của tôi.",dialogue:[["A","这是什么？","Zhè shì shénme?","Đây là cái gì?"],["B","这是一本书。","Zhè shì yì běn shū.","Đây là một quyển sách."]],quiz:["“老师” là ai?","Giáo viên","Học sinh","Bác sĩ",0]},
+{title:"Đồ ăn và thức uống",goal:"Nói tên món ăn và đồ uống cơ bản.",words:[["水","shuǐ","nước"],["茶","chá","trà"],["米饭","mǐfàn","cơm"],["苹果","píngguǒ","táo"],["吃","chī","ăn"]],grammar:"Muốn…: 我想 + động từ / cụm động từ. 我想喝水。Wǒ xiǎng hē shuǐ. – Tôi muốn uống nước.",dialogue:[["A","你想吃什么？","Nǐ xiǎng chī shénme?","Bạn muốn ăn gì?"],["B","我想吃米饭。","Wǒ xiǎng chī mǐfàn.","Tôi muốn ăn cơm." ]],quiz:["“水” nghĩa là gì?","Nước","Trà","Cơm",0]},
+{title:"Thời gian và ngày tháng",goal:"Hỏi và nói giờ, ngày đơn giản.",words:[["今天","jīntiān","hôm nay"],["明天","míngtiān","ngày mai"],["昨天","zuótiān","hôm qua"],["年","nián","năm"],["月","yuè","tháng"]],grammar:"Thứ tự ngày tháng thường là năm + tháng + ngày. 今天是五月十号。Jīntiān shì wǔ yuè shí hào. – Hôm nay là ngày 10 tháng 5.",dialogue:[["A","今天星期几？","Jīntiān xīngqī jǐ?","Hôm nay thứ mấy?"],["B","今天星期一。","Jīntiān xīngqī yī.","Hôm nay thứ Hai."]],quiz:["“明天” nghĩa là gì?","Ngày mai","Hôm qua","Hôm nay",0]},
+{title:"Địa điểm và phương hướng",goal:"Hỏi vị trí và nói nơi chốn.",words:[["这里","zhèlǐ","ở đây"],["那里","nàlǐ","ở đó"],["家","jiā","nhà"],["学校","xuéxiào","trường học"],["在","zài","ở / tại"]],grammar:"Chủ ngữ + 在 + địa điểm. 我在学校。Wǒ zài xuéxiào. – Tôi ở trường.",dialogue:[["A","你在哪儿？","Nǐ zài nǎr?","Bạn đang ở đâu?"],["B","我在家。","Wǒ zài jiā.","Tôi ở nhà."]],quiz:["“在” trong câu 我在家 nghĩa là gì?","Ở / tại","Ăn","Là",0]},
+{title:"Động từ thường dùng",goal:"Diễn đạt hành động đơn giản.",words:[["去","qù","đi"],["来","lái","đến"],["看","kàn","xem / nhìn"],["听","tīng","nghe"],["学习","xuéxí","học tập"]],grammar:"Động từ thường đứng sau chủ ngữ: 我学习汉语。Wǒ xuéxí Hànyǔ. – Tôi học tiếng Trung.",dialogue:[["A","你去哪儿？","Nǐ qù nǎr?","Bạn đi đâu?"],["B","我去学校。","Wǒ qù xuéxiào.","Tôi đi đến trường."]],quiz:["“听” nghĩa là gì?","Nghe","Nói","Viết",0]},
+{title:"Phủ định và câu hỏi",goal:"Dùng 不 để phủ định và 吗 để hỏi có/không.",words:[["不","bù","không"],["吗","ma","trợ từ nghi vấn"],["也","yě","cũng"],["很","hěn","rất"],["好","hǎo","tốt"]],grammar:"Phủ định cơ bản: 不 + động từ/tính từ. Câu hỏi có/không: thêm 吗 cuối câu. 你好吗？Nǐ hǎo ma? – Bạn khỏe không?",dialogue:[["A","你喝茶吗？","Nǐ hē chá ma?","Bạn uống trà không?"],["B","我不喝茶。","Wǒ bù hē chá.","Tôi không uống trà."]],quiz:["Từ nào thường dùng để tạo câu hỏi có/không?","吗","不","也",0]},
+{title:"Sở thích và khả năng",goal:"Nói điều mình thích và có thể làm.",words:[["喜欢","xǐhuan","thích"],["会","huì","biết / có thể"],["说","shuō","nói"],["汉语","Hànyǔ","tiếng Trung"],["朋友","péngyou","bạn bè"]],grammar:"喜欢 + danh từ/động từ. 我喜欢学习汉语。Wǒ xǐhuan xuéxí Hànyǔ. – Tôi thích học tiếng Trung. 会 + động từ diễn tả kỹ năng đã biết.",dialogue:[["A","你会说汉语吗？","Nǐ huì shuō Hànyǔ ma?","Bạn biết nói tiếng Trung không?"],["B","我会说一点儿。","Wǒ huì shuō yìdiǎnr.","Tôi biết nói một chút."]],quiz:["“喜欢” nghĩa là gì?","Thích","Biết","Bạn bè",0]},
+{title:"Ôn tập và hội thoại tổng hợp",goal:"Kết hợp chào hỏi, giới thiệu, nơi ở, sở thích và nhu cầu.",words:[["名字","míngzi","tên"],["人","rén","người"],["什么","shénme","cái gì"],["哪儿","nǎr","đâu"],["谢谢","xièxie","cảm ơn"]],grammar:"Ôn các mẫu: 我叫… (tôi tên là…), 我是… (tôi là…), 我在… (tôi ở…), 我喜欢… (tôi thích…), 我想… (tôi muốn…).",dialogue:[["A","你好！你叫什么名字？","Nǐ hǎo! Nǐ jiào shénme míngzi?","Xin chào! Bạn tên gì?"],["B","我叫小明。我是越南人。","Wǒ jiào Xiǎomíng. Wǒ shì Yuènán rén.","Tôi tên Tiểu Minh. Tôi là người Việt Nam."],["A","你喜欢学习汉语吗？","Nǐ xǐhuan xuéxí Hànyǔ ma?","Bạn thích học tiếng Trung không?"],["B","喜欢！谢谢。","Xǐhuan! Xièxie.","Có! Cảm ơn."]],quiz:["“谢谢” nghĩa là gì?","Cảm ơn","Xin chào","Tạm biệt",0]}
+];
+let selectedLesson=0;
+function renderCourse(){
+ const done=state.courseDone||[];
+ document.getElementById('courseProgress').style.width=(done.length/courseLessons.length*100)+'%';
+ document.getElementById('courseProgressText').textContent=done.length+'/'+courseLessons.length+' bài đã hoàn thành';
+ document.getElementById('lessonList').innerHTML=courseLessons.map((l,i)=>`<button class="${done.includes(i)?'secondary':'ghost'}" style="display:block;width:100%;text-align:left;margin:7px 0" onclick="openCourseLesson(${i})"><b>${done.includes(i)?'✓ ':''}Bài ${String(i+1).padStart(2,'0')}: ${l.title}</b><div class="tiny">${l.goal}</div></button>`).join('');
+ openCourseLesson(selectedLesson,false);
+}
+function openCourseLesson(i,scroll=true){
+ selectedLesson=i;const l=courseLessons[i],el=document.getElementById('lessonDetail');
+ el.innerHTML=`<div class="eyebrow">BÀI ${String(i+1).padStart(2,'0')} / ${courseLessons.length}</div><h2>${l.title}</h2><p class="muted">${l.goal}</p><h3>1. Từ vựng trọng tâm</h3>${l.words.map(w=>`<div class="wordrow"><div><b style="font-size:21px">${w[0]}</b> <span class="pinyin">${w[1]}</span><div class="tiny">${w[2]}</div></div><button class="secondary" onclick="speak('${w[0]}')">🔊</button></div>`).join('')}<h3 style="margin-top:18px">2. Ngữ pháp cần nhớ</h3><div class="dialogue">${l.grammar}</div><h3>3. Hội thoại thực tế</h3>${l.dialogue.map(d=>`<div class="dialogue"><b>${d[0]}:</b> ${d[1]}<br><span class="pinyin">${d[2]}</span><br>${d[3]}<button class="ghost" style="padding:5px 9px;margin:5px" onclick="speak('${d[1]}')">🔊 Nghe câu</button></div>`).join('')}<h3>4. Kiểm tra ghi nhớ</h3><p>${l.quiz[0]}</p><div class="options">${l.quiz.slice(1,4).map((a,j)=>`<button class="option" onclick="courseQuiz(this,${i},${j})">${a}</button>`).join('')}</div><div id="courseFeedback"></div><button style="margin-top:12px" onclick="completeCourseLesson(${i})">Đánh dấu hoàn thành bài học ✓</button>`;
+ if(scroll)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function courseQuiz(btn,i,j){
+ const l=courseLessons[i];btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+ const ok=j===l.quiz[4],f=document.getElementById('courseFeedback');f.className='feedback'+(ok?'':' bad');f.textContent=ok?'Chính xác! '+l.words[0][0]+' – '+l.words[0][2]+'.':'Chưa đúng. Hãy xem lại phần từ vựng và thử lại nhé.';
+ if(ok){state.courseQuiz=state.courseQuiz||[];let k=i+':'+today();if(!state.courseQuiz.includes(k)){state.courseQuiz.push(k);state.xp+=2;save()}}
+}
+function completeCourseLesson(i){
+ state.courseDone=state.courseDone||[];if(!state.courseDone.includes(i)){state.courseDone.push(i);state.xp+=15;markStudy();state.activity.unshift({date:today(),text:'Hoàn thành giáo trình: '+courseLessons[i].title});save();renderCourse();alert('Hoàn thành! Bạn nhận được 15 XP.')}else alert('Bài học này đã được đánh dấu hoàn thành.');
+}
+
+function renderAll(){let n=state.completed.includes(today())?1:0;document.getElementById('streakTop').textContent=state.streak;document.getElementById('xpTop').textContent=state.xp;document.getElementById('streak').textContent=state.streak+' 🔥';document.getElementById('xp').textContent=state.xp;document.getElementById('learned').textContent=state.words.length;document.getElementById('dueCount').textContent=dueWords().length;document.getElementById('homeProgress').textContent=n+'/1';document.getElementById('homeBar').style.width=(n*100)+'%';document.getElementById('yearBar').style.width=Math.min(100,state.completed.length/300*100)+'%';document.getElementById('monthLabel').textContent='Tháng '+Math.min(12,Math.floor(state.completed.length/25)+1)+'/12';document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();document.getElementById('reminderTime').value=state.settings.time;document.getElementById('dailyGoal').value=state.settings.goal}
+function saveSettings(){state.settings.time=document.getElementById('reminderTime').value;state.settings.goal=Number(document.getElementById('dailyGoal').value);save();alert('Đã lưu cài đặt trên thiết bị này.')}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chinese-ai-coach-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();alert('Đã khôi phục dữ liệu.')}catch{alert('Tệp sao lưu không hợp lệ.')}};r.readAsText(f)}
+function resetData(){if(confirm('Bạn chắc chắn muốn xóa toàn bộ tiến độ trên thiết bị này?')){localStorage.removeItem(KEY);state={xp:0,streak:0,lastStudy:null,words:[],completed:[],activity:[],settings:{time:'20:00',goal:20}};save();}}
+renderAll();
+</script>
+</body></html>
